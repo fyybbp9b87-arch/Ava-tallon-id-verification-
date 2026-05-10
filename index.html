@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UMN ID Security Check</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0b0b12;
+        color: white;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .card {
+        background: #f7f3ff;
+        color: #1b102b;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 400px;
+        margin: 20px auto;
+    }
+
+    .pfp {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: #d9c8ff;
+        margin: auto;
+        position: relative;
+    }
+
+    .glasses {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 50px;
+        height: 16px;
+        transform: translate(-50%, -50%);
+        border: 3px solid black;
+        border-left-color: transparent;
+        border-right-color: transparent;
+        border-radius: 50px;
+        box-shadow: -18px 0 0 0 black, 18px 0 0 0 black;
+    }
+
+    .bow {
+        position: absolute;
+        right: 5px;
+        top: 10px;
+        width: 20px;
+        height: 14px;
+        background: pink;
+        border-radius: 50px;
+    }
+
+    .field {
+        margin: 6px 0;
+        font-size: 14px;
+    }
+
+    .verify-box {
+        background: #1a152b;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 400px;
+        margin: 20px auto;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        border-radius: 6px;
+        border: none;
+        margin-bottom: 10px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #6b3fdc;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .result {
+        margin-top: 10px;
+        font-size: 14px;
+        min-height: 20px;
+    }
+
+    .ok { color: #3ad29f; }
+    .bad { color: #ff4b6a; }
+</style>
+</head>
+
+<body>
+
+<h1>UMN ID Security Portal</h1>
+
+<div class="card">
+    <div class="pfp">
+        <div class="glasses"></div>
+        <div class="bow"></div>
+    </div>
+
+    <div class="field"><b>FULL NAME:</b> Ava Tallon</div>
+    <div class="field"><b>DOB:</b> January 16, 2015</div>
+    <div class="field"><b>NATIONALITY:</b> Melonish</div>
+    <div class="field"><b>ID NUMBER:</b> 009</div>
+    <div class="field"><b>ISSUE DATE:</b> 2026</div>
+    <div class="field"><b>EXPIRY DATE:</b> 2036</div>
+    <div class="field"><b>SECURITY CODE:</b> UMN0092026</div>
+</div>
+
+<div class="verify-box">
+    <h2>Verify an ID</h2>
+
+    <input id="idInput" placeholder="Enter ID Number (e.g. 009)">
+    <input id="codeInput" placeholder="Enter Security Code (e.g. UMN0092026)">
+    <button onclick="verify()">Check</button>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+function verify() {
+    const id = document.getElementById("idInput").value.trim();
+    const code = document.getElementById("codeInput").value.trim();
+    const result = document.getElementById("result");
+
+    if (id === "009" && code === "UMN0092026") {
+        result.textContent = "✔ Valid UMN ID — Record Found.";
+        result.className = "result ok";
+    } else {
+        result.textContent = "⚠ Invalid or Unregistered ID.";
+        result.className = "result bad";
+    }
+}
+</script>
+
+</body>
+</html>
